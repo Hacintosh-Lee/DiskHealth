@@ -5,8 +5,11 @@ cd "${0:A:h}"
 APP="build/硬盘健康.app"
 rm -rf build && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-swiftc -O -parse-as-library -target arm64-apple-macos15.0 \
-  Sources/DiskHealth.swift -o "$APP/Contents/MacOS/DiskHealth"
+for arch in arm64 x86_64; do
+  swiftc -O -parse-as-library -target $arch-apple-macos15.0 \
+    Sources/DiskHealth.swift -o build/DiskHealth-$arch
+done
+lipo -create build/DiskHealth-arm64 build/DiskHealth-x86_64 -output "$APP/Contents/MacOS/DiskHealth"
 
 # Icon
 ICONSET=build/AppIcon.iconset && mkdir -p $ICONSET
