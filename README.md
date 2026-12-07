@@ -10,7 +10,7 @@
 
 ## 编译
 
-需要 macOS 15+ 和 Xcode 命令行工具。
+需要 macOS 14+ 和 Xcode 命令行工具。
 
 ```bash
 ./build.sh
